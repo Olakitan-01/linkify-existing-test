@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Design tokens: every --color-* and --font-* here becomes a utility (bg-brand, text-ink, font-display …). */
+@theme {
+  --color-brand: #a65d12;
+  --color-brand-dark: #4a2508;
+  --color-soft: #fbefd9;
+  --color-accent: #e8a33d;
+  --color-ink: #1d1408;
+  --color-muted: #6b5a47;
+  --color-paper: #fffaf2;
+  --color-line: #eadcc6;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Base styles utilities can't express. Keep plain CSS here to a minimum. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-balance;
+  }
+  ::selection {
+    @apply bg-brand/20;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .price {
+    @apply font-display text-lg font-extrabold whitespace-nowrap text-brand-dark;
+  }
+  .field {
+    @apply w-full rounded-xl bg-paper px-4 py-3 font-normal ring-1 ring-line transition focus:bg-white focus:ring-2 focus:ring-brand;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
