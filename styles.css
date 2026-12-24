@@ -44,6 +44,9 @@
   .nav-link {
     @apply block rounded-xl px-3.5 py-2.5 transition hover:bg-white hover:text-ink md:rounded-full md:py-2;
   }
+  .photo-frame {
+    @apply block w-full cursor-zoom-in overflow-hidden rounded-2xl ring-1 ring-line;
+  }
   .field {
     @apply w-full rounded-xl bg-paper px-4 py-3 font-normal ring-1 ring-line transition focus:bg-white focus:ring-2 focus:ring-brand;
   }
